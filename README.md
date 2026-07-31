@@ -1,6 +1,51 @@
-# Artemis Qt
+# Artemis Qt — ArmadaOS ARM64
 
-[Artemis Qt](https://github.com/wjbeckett/artemis) is an enhanced cross-platform client for NVIDIA GameStream and [Apollo](https://github.com/ClassicOldSong/Apollo)/[Sunshine](https://github.com/LizardByte/Sunshine) servers. It brings the advanced features from [Artemis Android](https://github.com/ClassicOldSong/moonlight-android) to desktop platforms.
+This fork of [Artemis Qt](https://github.com/wjbeckett/artemis) is an enhanced client for [Apollo](https://github.com/ClassicOldSong/Apollo), [Sunshine](https://github.com/LizardByte/Sunshine), and NVIDIA GameStream-compatible servers. It brings Artemis Android features to native Linux, with **ArmadaOS on the AYN Odin 3 Ultra as the primary development target**.
+
+Artemis Qt remains based on [Moonlight Qt](https://github.com/moonlight-stream/moonlight-qt). Platform work is prioritized in this order:
+
+1. **ArmadaOS ARM64** — primary target, tested on the Odin 3 Ultra
+2. **Bazzite** — planned after the ArmadaOS client is stable
+3. **CachyOS** — planned after the ArmadaOS client is stable
+
+> **Development status:** the ArmadaOS port is experimental. The installer builds a native `aarch64` Flatpak locally on the handheld so it does not rely on FEX or modify ArmadaOS's immutable system image.
+
+## Install on ArmadaOS
+
+On the Odin 3 Ultra, switch to **Desktop Mode**, open **Konsole**, paste this single command, and press Enter:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MycroftGrok/artemis/armadaos-port/scripts/install-armadaos.sh | bash
+```
+
+The installer automatically:
+
+- verifies that the device is running ARM64 ArmadaOS or compatible Fedora Linux;
+- installs the Flatpak build environment in the user account;
+- downloads the latest `armadaos-port` source and pinned submodules;
+- builds Artemis natively for ARM64 with H.264, HEVC, AV1, V4L2, Vulkan, DRM, and VA-API support;
+- installs the application and desktop launcher; and
+- launches Artemis when installation finishes.
+
+No system packages are layered and no development setup is required. Re-run the same command to rebuild and update Artemis.
+
+After installation, launch Artemis from the application menu or run:
+
+```bash
+artemis
+```
+
+Install without launching afterward:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MycroftGrok/artemis/armadaos-port/scripts/install-armadaos.sh | bash -s -- --no-launch
+```
+
+Remove Artemis:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MycroftGrok/artemis/armadaos-port/scripts/install-armadaos.sh | bash -s -- --uninstall
+```
 
 ## 🙏 Attribution
 
@@ -11,8 +56,8 @@ Artemis Qt is built upon the excellent foundation of [**Moonlight Qt**](https://
 - **Enhanced features inspiration** - [Artemis Android](https://github.com/ClassicOldSong/moonlight-android) by [ClassicOldSong](https://github.com/ClassicOldSong)
 - **Server compatibility** - [Apollo](https://github.com/ClassicOldSong/Apollo) and [Sunshine](https://github.com/LizardByte/Sunshine) projects
 
-[![Build Status](https://github.com/wjbeckett/artemis/workflows/Build%20Artemis%20Qt/badge.svg)](https://github.com/wjbeckett/artemis/actions)
-[![Downloads](https://img.shields.io/github/downloads/wjbeckett/artemis/total)](https://github.com/wjbeckett/artemis/releases)
+[![ArmadaOS branch](https://img.shields.io/badge/primary%20target-ArmadaOS%20ARM64-blue)](https://github.com/MycroftGrok/artemis/tree/armadaos-port)
+[![Device](https://img.shields.io/badge/test%20device-AYN%20Odin%203%20Ultra-blue)](https://github.com/MycroftGrok/artemis/tree/armadaos-port)
 
 ## 💖 Support the Project
 
@@ -54,15 +99,20 @@ Artemis Qt includes all the features of Moonlight Qt, plus these enhanced capabi
 - **🔍 Permission Viewing** - View and manage server-side permissions - ✅ **COMPLETE**
 - **🎯 Input-Only Mode** - Stream input without video for remote control scenarios
 
-## 🎮 Perfect for Steam Deck
+## Handheld-first Linux client
 
-Artemis Qt is specifically optimized for handheld gaming devices like the Steam Deck:
+The current port is being developed first for the **AYN Odin 3 Ultra running ArmadaOS**, a Fedora bootc distribution for ARM handhelds that can be installed alongside Android. The client is built natively for `aarch64`; FEX is not used.
 
-- **Embedded Mode** - Optimized UI for handheld devices
-- **GPU-Optimized Rendering** - Efficient rendering for lower-power GPUs
-- **Touch-Friendly Interface** - Designed for touch and gamepad navigation
-- **Power Efficient** - Optimized for battery life
-- **Gamepad Shortcuts** - Built-in gamepad combinations for quick access to features
+Primary handheld goals include:
+
+- native Snapdragon/Adreno hardware video decoding;
+- stable KDE Wayland and Gamescope operation;
+- Odin built-in controller support;
+- touchscreen, keyboard, mouse, vibration, and motion input where supported;
+- efficient H.264, HEVC, and AV1 streaming; and
+- direct compatibility with Apollo-specific Artemis features.
+
+The inherited embedded UI, touch navigation, power-conscious rendering, and gamepad shortcuts remain available for Steam Deck-style interfaces.
 
 ## 🎮 Keyboard and Gamepad Shortcuts
 
@@ -97,24 +147,27 @@ Artemis Qt is specifically optimized for handheld gaming devices like the Steam 
 
 > **Note:** The Quick Menu provides easy access to clipboard sync, server commands, and other streaming controls during your session.
 
-## 📥 Downloads
-All downloads are available in [Releases](https://github.com/wjbeckett/artemis/releases) 
+## Platform support
 
-### �️ Platform Support
+**Primary development target:**
 
-**Windows:**
-- **x64 (Intel/AMD)** - Full support with MSI installer and portable ZIP
-- **ARM64** - ✨ **NEW!** Native support for Windows on ARM devices (Surface Pro X, Copilot+ PCs, etc.)
+- **ArmadaOS ARM64** — native local Flatpak build for the Odin 3 Ultra using the one-command installer above
 
-**macOS:**
-- **Universal Binary** - Native support for both Intel and Apple Silicon Macs
+**Planned secondary targets:**
 
-**Linux:**
-- **x64 AppImage** - Universal Linux package for x64 systems
-- **x64 Flatpak** - Sandboxed package available via Flathub
-- **Steam Deck** - Optimized builds for Valve's handheld gaming device
+- **Bazzite** — after ArmadaOS functionality is stable
+- **CachyOS** — after ArmadaOS functionality is stable
 
-### �🍎 macOS Installation Notes
+**Inherited upstream targets:**
+
+- Windows x64 and ARM64
+- macOS universal builds
+- Linux x86-64
+- Steam Deck
+
+Upstream development releases remain available from the [original Artemis Qt releases page](https://github.com/wjbeckett/artemis/releases). Those builds are not the ArmadaOS port.
+
+### macOS installation notes
 Development builds may show "Artemis.app is damaged" due to macOS security features. To fix this:
 
 **Option 1 (Recommended):**
@@ -150,20 +203,28 @@ This is normal for development builds and doesn't indicate actual damage to the 
  - Support for both pointer capture (for games) and direct mouse control (for remote desktop)
  - Support for passing system-wide keyboard shortcuts like Alt+Tab to the host
 
-## 🛠️ Building from Source
+## Building and development
 
-### Quick Start
+### ArmadaOS user installation
+
+Use the one-command installer at the top of this README. It builds and installs the native ARM64 Flatpak without changing the bootc system image.
+
+### Developer checkout
+
 ```bash
-# Clone the repository
-git clone https://github.com/wjbeckett/artemis.git
+git clone --branch armadaos-port https://github.com/MycroftGrok/artemis.git
 cd artemis
-
-# Run the development setup script
-chmod +x scripts/setup-dev.sh
-./scripts/setup-dev.sh
-
-# The script will install dependencies and build the project
+git submodule update --init --recursive
 ```
+
+For a direct native development build on a mutable Fedora system, install the dependencies below and run the corrected Artemis project file:
+
+```bash
+qmake6 artemis.pro CONFIG+=release CONFIG+=disable-prebuilts
+make -j$(nproc)
+```
+
+The resulting Linux executable is `app/artemis`.
 
 ### Manual Build Requirements
 
@@ -195,7 +256,7 @@ sudo apt install qt6-base-dev qt6-declarative-dev libqt6svg6-dev \
   libvdpau-dev libxkbcommon-dev wayland-protocols libdrm-dev
 
 # Fedora/RHEL
-sudo dnf install qt6-qtbase-devel qt6-qtdeclarative-devel \
+sudo dnf5 install qt6-qtbase-devel qt6-qtdeclarative-devel \
   qt6-qtsvg-devel openssl-devel SDL2-devel SDL2_ttf-devel \
   ffmpeg-devel libva-devel libvdpau-devel opus-devel \
   pulseaudio-libs-devel alsa-lib-devel libdrm-devel
@@ -207,7 +268,7 @@ sudo dnf install qt6-qtbase-devel qt6-qtdeclarative-devel \
 git submodule update --init --recursive
 
 # Configure and build
-qmake6 moonlight-qt.pro CONFIG+=release
+qmake6 artemis.pro CONFIG+=release CONFIG+=disable-prebuilts
 make -j$(nproc)  # Linux
 make -j$(sysctl -n hw.ncpu)  # macOS
 nmake  # Windows
@@ -240,9 +301,9 @@ Legend: ✅ Available, 🚧 In Development, 📋 Planned
 ## 🆕 What's New
 
 ### Recent Improvements
-- **�️ Windows ARM64 Support** - ✨ **NEW!** Native ARM64 builds for Windows on ARM devices (Surface Pro X, Copilot+ PCs)
+- **Windows ARM64 Support** - ✨ **NEW!** Native ARM64 builds for Windows on ARM devices (Surface Pro X, Copilot+ PCs)
 - **🎮 Enhanced Quick Menu** - Improved keyboard shortcut (`Ctrl+Alt+Shift+\`) and gamepad combo (`Select+L1+R1+Y`)
-- **�🔍 Permission Viewing** - View server-side permissions for clients
+- **Permission Viewing** - View server-side permissions for clients
 - **Complete Visual Rebranding** - Official Artemis icons and branding from Apollo developer, art:// protocol support
 - **UUID-Based App Launching** - Modern app identification system that works seamlessly with Apollo/Sunshine servers
 - **🔄 Smart Fallback System** - Automatically uses legacy app IDs when UUIDs aren't available
@@ -254,14 +315,11 @@ Legend: ✅ Available, 🚧 In Development, 📋 Planned
 - **📱 Custom App Ordering** - Organize your game library exactly how you want
 - **🎯 Input-Only Mode** - Remote control without video streaming for lightweight scenarios
 
-### Development Process
-We now have **automated development builds** that:
-- 🔄 Build automatically on every development push
-- 📋 Generate detailed changelogs from commit messages
-- 🎯 Support all platforms (Windows, macOS, Linux, AppImage, Flatpak, Steam Deck)
-- ⚡ Let you test new features immediately
+### Development process
 
-Want to help test new features? Check out our [development releases](https://github.com/wjbeckett/artemis/releases?q=prerelease%3Atrue)!
+Current development focuses on native ArmadaOS ARM64 support and testing on the Odin 3 Ultra. Bazzite and CachyOS support will follow once the ArmadaOS build, video decoding, input, and Gamescope integration are stable.
+
+The `armadaos-port` installer always builds the latest branch revision locally. Upstream Artemis development releases remain useful as behavior references, but they are separate from this Fedora ARM64 port.
 
 ## 🤝 Contributing
 
