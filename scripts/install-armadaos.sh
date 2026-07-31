@@ -133,7 +133,6 @@ log "Building and installing native ARM64 Artemis"
     cd "$WORK_ROOT"
     flatpak run \
         --filesystem="$WORK_ROOT" \
-        --command=flatpak-builder \
         org.flatpak.Builder \
         --user \
         --force-clean \
