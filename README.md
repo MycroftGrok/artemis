@@ -47,6 +47,37 @@ Remove Artemis:
 curl -fsSL https://raw.githubusercontent.com/MycroftGrok/artemis/armadaos-port/scripts/install-armadaos.sh | bash -s -- --uninstall
 ```
 
+## 🎮 ArmadaOS / Odin 3 Ultra
+
+This fork is being developed **ArmadaOS-first**, with the **AYN Odin 3 Ultra** as the primary ARM64 Linux target.
+
+The goal is a native Artemis Qt client for Apollo on ArmadaOS with no FEX/x86 emulation required. Bazzite and CachyOS support follow after the ArmadaOS build is stable.
+
+### One-command install
+
+On the Odin 3 Ultra, boot ArmadaOS, open **Konsole**, paste this command, and press Enter:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MycroftGrok/artemis/armadaos-port/scripts/install-armadaos.sh -o /tmp/artemis-armadaos-install.sh && bash /tmp/artemis-armadaos-install.sh
+```
+
+The installer automatically:
+
+- verifies native ARM64 ArmadaOS/Fedora
+- configures the user Flathub remote
+- installs Flatpak Builder and the required KDE SDK/runtime
+- downloads the current `armadaos-port` build recipe
+- builds Artemis natively for ARM64
+- installs Artemis as a per-user Flatpak
+- creates an `artemis` terminal launcher
+- launches Artemis when installation completes
+
+To discard a previous build cache and rebuild from scratch:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MycroftGrok/artemis/armadaos-port/scripts/install-armadaos.sh -o /tmp/artemis-armadaos-install.sh && bash /tmp/artemis-armadaos-install.sh --clean
+```
+
 ## 🙏 Attribution
 
 Artemis Qt is built upon the excellent foundation of [**Moonlight Qt**](https://github.com/moonlight-stream/moonlight-qt) by the [Moonlight Team](https://github.com/moonlight-stream). We extend our sincere gratitude to the original developers for creating such a robust and well-architected streaming client.

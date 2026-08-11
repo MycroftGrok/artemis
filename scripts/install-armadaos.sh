@@ -47,7 +47,7 @@ USAGE
 uninstall_artemis() {
     log "Removing Artemis"
     if flatpak info --user "$APP_ID" >/dev/null 2>&1; then
-        flatpak uninstall --user -y "$APP_ID"
+        TERM=dumb flatpak uninstall --user -y --noninteractive "$APP_ID" </dev/null
     fi
     rm -f "$HOME/.local/bin/artemis"
     printf '\nArtemis was removed. Build cache remains at:\n  %s\n' "$WORK_ROOT"
@@ -116,8 +116,12 @@ log "Configuring the user Flathub remote"
 flatpak remote-add --user --if-not-exists flathub \
     https://dl.flathub.org/repo/flathub.flatpakrepo
 
-log "Installing the Flatpak build tool"
-flatpak install --user -y flathub org.flatpak.Builder
+log "Installing the Flatpak build/runtime dependencies"
+TERM=dumb flatpak install --user -y --noninteractive flathub \
+    org.flatpak.Builder \
+    org.kde.Platform//6.10 \
+    org.kde.Sdk//6.10 \
+    </dev/null
 
 log "Downloading the current ArmadaOS build recipe"
 curl --fail --location --retry 5 --retry-all-errors \
@@ -131,16 +135,15 @@ mkdir -p "$BUILD_DIR" "$REPO_DIR"
 log "Building and installing native ARM64 Artemis"
 (
     cd "$WORK_ROOT"
-    flatpak run \
+    TERM=dumb flatpak run \
         --filesystem="$WORK_ROOT" \
         org.flatpak.Builder \
         --user \
         --force-clean \
-        --install-deps-from=flathub \
         --repo="$REPO_DIR" \
         --install \
         "$BUILD_DIR" \
-        "$MANIFEST_FILE"
+        "$MANIFEST_FILE" </dev/null
 )
 
 cat > "$HOME/.local/bin/artemis" <<EOF_WRAPPER
